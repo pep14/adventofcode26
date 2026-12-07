@@ -5,55 +5,7 @@ with open("input7.txt") as f:
     data = f.read().split("\n")
 
 
-def part1():
-    localdata = data[:]
-
-    coords = {}
-    failed = 0
-    i = 0
-
-    while len(localdata) > 0:
-        if i >= len(localdata):
-            i = 0
-
-        solved = False
-        line = localdata[i].split()
-        curr = line[0]
-
-        match line[2]:
-            case "at":
-                coords[curr] = [int(x) for x in line[3].split(",")]
-                solved = True
-            case "between":
-                A = line[3]
-                B = line[5]
-                if A in coords and B in coords:
-                    coords[curr] = [
-                        (coords[A][0] + coords[B][0]) // 2,
-                        (coords[A][1] + coords[B][1]) // 2,
-                    ]
-                    solved = True
-            case _:
-                other = line[4]
-                if other in coords:
-                    pos = coords[other]
-                    relative = [int(x) for x in line[2].split(",")]
-                    coords[curr] = [pos[0] + relative[0], pos[1] + relative[1]]
-                    solved = True
-
-        if solved:
-            del localdata[i]
-            failed = 0
-        else:
-            i += 1
-            failed += 1
-        if failed >= len(localdata):
-            break
-
-    return "%i,%i" % tuple(coords["SHOVEL"])
-
-
-def part2():
+def main(toFind: list[str]):
     localdata = data[:]
 
     locations = set()
@@ -154,7 +106,7 @@ def part2():
     xs = solve(0)
     ys = solve(1)
 
-    return "%i,%i" % (int(xs.get("X", 0)), int(ys.get("X", 0)))
+    return tuple("%i,%i" % (int(xs.get(word, 0)), int(ys.get(word, 0))) for word in toFind)
 
 
-print("part 1: %s\npart 2: %s" % (part1(), part2()))
+print("part 1: %s\npart 2: %s" % main(["SHOVEL", "X"]))
