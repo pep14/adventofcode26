@@ -38,7 +38,7 @@ def part1(acc):
 
             if comp == LESSTHAN:
                 if acc >= cond: continue
-            if comp == MORETHAN
+            if comp == MORETHAN:
                 if acc <= cond: continue
         else:   
             v, op = instr
