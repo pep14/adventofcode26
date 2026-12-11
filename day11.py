@@ -36,19 +36,17 @@ def part1(acc):
         if len(instr) == 4:
             v, op, cond, comp = instr
 
-            match comp:
-                case 0:
-                    if acc >= cond: continue
-                case 1:
-                    if acc <= cond: continue
+            if comp == LESSTHAN:
+                if acc >= cond: continue
+            if comp == MORETHAN
+                if acc <= cond: continue
         else:   
             v, op = instr
 
-        match op:
-            case 0:
-                acc = v - acc
-            case 1:
-                acc = acc + v
+        if op == SUB:
+            acc = v - acc
+        if op == ADD:
+            acc = acc + v
     
     return acc
 
@@ -63,6 +61,7 @@ def part2(acc):
             if len(instr) == 4:
                 v, op, cond, comp = instr
 
+                #  if instruction was skipped
                 if comp == LESSTHAN and high >= cond:
                     if cond > low:
                         new_ivs.append((cond, high))
@@ -74,6 +73,7 @@ def part2(acc):
                     else:
                         new_ivs.append((low, high))
 
+                #  if instruction wasnt skipped
                 if op == SUB:
                     prev_low = v - high
                     prev_high = v - low
@@ -99,6 +99,7 @@ def part2(acc):
         new_ivs.sort()
         ivs = []
 
+        #  merging intervals
         for low, high in new_ivs:
             if ivs and low <= ivs[-1][1] + 1:
                 prev_low, prev_high = ivs[-1]
